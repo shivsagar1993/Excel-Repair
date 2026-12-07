@@ -7,12 +7,13 @@ declare global {
   }
 }
 
+const DEFAULT_GA_ID = 'G-JSV7M8QRYQ';
 let gaInitialized = false;
 
-function getGaId(): string | undefined {
+function getGaId(): string {
   const id = (import.meta as unknown as { env?: Record<string, string> }).env
     ?.VITE_GA_MEASUREMENT_ID;
-  return id && id.trim() ? id.trim() : undefined;
+  return id && id.trim() ? id.trim() : DEFAULT_GA_ID;
 }
 
 export function hasAnalyticsConsent(): boolean {
@@ -28,8 +29,6 @@ export function hasAnalyticsConsent(): boolean {
 
 export function initGoogleAnalytics(): void {
   const gaId = getGaId();
-  if (!gaId) return;
-
   const granted = hasAnalyticsConsent();
 
   if (gaInitialized) {
@@ -59,8 +58,7 @@ export function initGoogleAnalytics(): void {
 }
 
 export function trackPageView(path: string, title?: string): void {
-  const gaId = getGaId();
-  if (!gaId || !gaInitialized || !window.gtag) return;
+  if (!gaInitialized || !window.gtag) return;
   window.gtag('event', 'page_view', {
     page_path: path,
     page_title: title || document.title,
@@ -68,7 +66,6 @@ export function trackPageView(path: string, title?: string): void {
 }
 
 export function trackEvent(name: string, params?: Record<string, string | number | boolean>): void {
-  const gaId = getGaId();
-  if (!gaId || !gaInitialized || !window.gtag) return;
+  if (!gaInitialized || !window.gtag) return;
   window.gtag('event', name, params);
 }
