@@ -32,6 +32,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ forceOpen = false, o
         COOKIE_CONSENT_KEY,
         JSON.stringify({ preference: choice, updatedAt: new Date().toISOString() })
       );
+      window.dispatchEvent(new CustomEvent('rea-cookie-consent-updated', { detail: choice }));
     } catch {
       // Ignore storage restrictions
     }

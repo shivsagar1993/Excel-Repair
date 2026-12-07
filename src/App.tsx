@@ -10,6 +10,7 @@ import { InfoModal, InfoTab } from './components/InfoModal';
 import { WorkflowStepper } from './components/WorkflowStepper';
 import { CookieBanner } from './components/CookieBanner';
 import { LegalPages, LegalRoute } from './components/LegalPages';
+import { initGoogleAnalytics, trackEvent, trackPageView } from './services/analytics';
 
 function parseLegalHash(hash: string): LegalRoute | null {
   const clean = hash.replace(/^#\/?/, '').trim();
@@ -72,10 +73,29 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = legalRoute
+    initGoogleAnalytics();
+    const onConsentUpdate = () => initGoogleAnalytics();
+    window.addEventListener('rea-cookie-consent-updated', onConsentUpdate);
+    return () => window.removeEventListener('rea-cookie-consent-updated', onConsentUpdate);
+  }, []);
+
+  useEffect(() => {
+    const title = legalRoute
       ? ROUTE_TITLES[legalRoute]
       : 'REA Excel Repair — Free Browser-Based Excel File Repair & Recovery';
+    document.title = title;
+    trackPageView(legalRoute ? `/#/${legalRoute}` : '/', title);
   }, [legalRoute]);
+
+  useEffect(() => {
+    if ((appState === 'preview_ready' || appState === 'partial') && resultData) {
+      trackEvent('repair_completed', {
+        format: resultData.report.detectedFormat,
+        status: resultData.report.overallStatus,
+        sheets_recovered: resultData.report.recoveredWorksheets.length,
+      });
+    }
+  }, [appState, resultData]);
 
   const handleBackHome = () => {
     if (window.location.hash) {

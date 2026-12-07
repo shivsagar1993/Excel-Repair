@@ -13,10 +13,13 @@
       content="excel repair, repair corrupted xlsx, fix damaged xls file, excel file recovery online, browser excel repair, open corrupt excel workbook, ods repair"
     />
     <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="REA Excel Repair" />
     <meta name="theme-color" content="#0b0d0c" />
+    <link rel="canonical" href="/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="REA Excel Repair" />
     <meta
       property="og:title"
@@ -61,13 +64,46 @@
       }
     </script>
 
+    <!-- Structured Data: FAQPage for Google Rich Results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my Excel files uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. REA Excel Repair runs 100% locally inside your browser using client-side JavaScript and Web Workers. Your workbooks never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Excel and spreadsheet formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "REA Excel Repair supports .xlsx, .xlsm, .xls, .xlsb, .ods, .csv, .tsv, .xml, .xltx, .xltm, .xlt, and .xlam workbooks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I preview recovered sheets before downloading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can inspect recovered worksheets, cell values, formulas, and before/after comparisons directly in the browser before downloading."
+            }
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body class="bg-[#0b0d0c] text-slate-100 antialiased">
     <div id="root"></div>
