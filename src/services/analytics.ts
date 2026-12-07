@@ -28,13 +28,27 @@ export function hasAnalyticsConsent(): boolean {
 
 export function initGoogleAnalytics(): void {
   const gaId = getGaId();
-  if (!gaId || gaInitialized || !hasAnalyticsConsent()) return;
+  if (!gaId) return;
+
+  const granted = hasAnalyticsConsent();
+
+  if (gaInitialized) {
+    window.gtag?.('consent', 'update', {
+      analytics_storage: granted ? 'granted' : 'denied',
+    });
+    return;
+  }
 
   gaInitialized = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag(...args: unknown[]) {
     window.dataLayer?.push(args);
   };
+
+  window.gtag('consent', 'default', {
+    analytics_storage: granted ? 'granted' : 'denied',
+    ad_storage: 'denied',
+  });
   window.gtag('js', new Date());
   window.gtag('config', gaId, { anonymize_ip: true });
 
